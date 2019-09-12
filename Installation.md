@@ -9,7 +9,6 @@ Add the package to the arduino Boards Manager Urls:
   - install lgt8fx
 
 Now the boards appear in the IDE and you can also select the clock speed.
-
-<img src="./docs/arduino/boards_manager.png" alt="Boards Manager" width="400"/>
-<img src="./docs/arduino/variants.png" alt="Variants" width="400"/>
-<img src="./docs/arduino/clock.png" alt="Clock" width="400"/>
+![Boards Manager](https://raw.githubusercontent.com/dbuezas/lgt8fx/master/docs/arduino/boards_manager.png)
+![Variants](https://raw.githubusercontent.com/dbuezas/lgt8fx/master/docs/arduino/variants.png)
+![Clock](https://raw.githubusercontent.com/dbuezas/lgt8fx/master/docs/arduino/clock.png)
