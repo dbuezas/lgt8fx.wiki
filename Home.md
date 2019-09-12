@@ -1,1 +1,25 @@
-Welcome to the lgt8fx wiki!
+# Welcome to the lgt8fx wiki!
+lgt8fx is a board support package for the Arduino IDE which adds the ability to program Logic Green LGT8F328x and LGT8F88D.
+
+* Instructions for [Installation](https://github.com/dbuezas/lgt8fx/wiki/Installation)
+* [Features](https://github.com/dbuezas/lgt8fx/wiki/Features) of the package
+* Some [boards](https://github.com/dbuezas/lgt8fx/wiki/Boards) which use the supported chips
+
+# Docs & links
+
+*  Core is based on Larduino_HSP v3.6c: https://github.com/LGTMCU/Larduino_HSP/issues/4#issuecomment-506194745 with fastIO backported
+*  And inspired from Ralph Bacon's video: https://youtu.be/Myfeqrl3QP0 (Check his channel, he's uploaded a lot of great videos)
+*  Great place to gather data about this boards: https://github.com/RalphBacon/LGT8F328P-Arduino-Clone-Chip-ATMega328P
+*  [(Chinese) LGT8FX8P_databook_V1.04](./docs/LGT8FX8P_databook_v1.0.4.ch.pdf)
+*  [(English) LGT8FX8P_databook_V1.04](./docs/LGT8FX8P_databook_v1.0.4.en.pdf) thanks to [#metallurge](https://github.com/RalphBacon/LGT8F328P-Arduino-Clone-Chip-ATMega328P/issues/2#issuecomment-517952757)
+*  [Work on the differential amplifier](./docs/differential-amplifier/readme.md)
+
+# Thanks
+
+*  [#Larduino_HSP](https://github.com/LGTMCU/Larduino_HSP) for doing 99.9999% of the work
+*  [#RalphBacon](https://github.com/RalphBacon) introducing most of us to the board
+*  [#dcfusor](https://github.com/dcfusor) for help with fast io backporting
+*  [#HI-SEBA](https://github.com/HI-SEBA) for help with software serial
+
+# Disclamer
+And a [Disclamer](https://github.com/dbuezas/lgt8fx/wiki/Disclamer)
