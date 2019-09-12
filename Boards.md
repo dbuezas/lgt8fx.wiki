@@ -2,16 +2,16 @@
 
 ## LGT8F328P-LQFP32
 
-<img src="./docs/boards/wavgat_pro_mini.png" alt="Wavgat Pro Mini pseudo-clone" width="200"/>
-<img src="./docs/boards/pro_mini_LQFP32.png" alt="Pro Mini style" width="200"/>
-<img src="./docs/boards/nano_LQFP32.png" alt="Nano style" width="200"/>
-<img src="./docs/boards/uno_LQFP32.jpeg" alt="Uno style" width="200"/>
-<img src="./docs/boards/TTGO_XI_8F328P-U_nano_V3.0_LQFP32.png" alt="Wemos Nano style" width="200"/>
+![Wavgat Pro Mini pseudo-clone](https://raw.githubusercontent.com/dbuezas/lgt8fx/master/docs/boards/wavgat_pro_mini.png)
+![Pro Mini style](https://raw.githubusercontent.com/dbuezas/lgt8fx/master/docs/boards/pro_mini_LQFP32.png)
+![Nano style](https://raw.githubusercontent.com/dbuezas/lgt8fx/master/docs/boards/nano_LQFP32.png)
+![Dev Board style](https://raw.githubusercontent.com/dbuezas/lgt8fx/master/docs/boards/uno_LQFP32.jpeg)
+![Wemos Nano style](https://raw.githubusercontent.com/dbuezas/lgt8fx/master/docs/boards/TTGO_XI_8F328P-U_nano_V3.0_LQFP32.png)
 
 ## LGT8F328P-SSOP20
 
-<img src="./docs/boards/ssop20.png" alt="Pro Mini simil" width="200"/>
+![Pro Mini style](https://raw.githubusercontent.com/dbuezas/lgt8fx/master/docs/boards/ssop20.png)
 
 ## LGT8F328P-LQFP48
 
-<img src="./docs/boards/uno_LQFP48.png" alt="Uno style" width="200"/>
+![Uno style](https://raw.githubusercontent.com/dbuezas/lgt8fx/master/docs/boards/uno_LQFP48.png)
