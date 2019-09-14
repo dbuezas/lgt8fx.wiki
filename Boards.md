@@ -23,7 +23,7 @@
 ![Front](https://user-images.githubusercontent.com/10374140/64822418-eff84200-d582-11e9-972b-6da3b7e62867.jpg)
 ### Back
 ![Back](https://user-images.githubusercontent.com/10374140/64822415-ef5fab80-d582-11e9-9939-8b958301037f.jpg)
-
+![Back](https://github.com/dbuezas/lgt8fx/blob/master/docs/boards/LGT8F328P_SSOP20_back.jpg)
 ## LGT8F328P-LQFP48
 ### Uno Style
 ![Uno style](https://raw.githubusercontent.com/dbuezas/lgt8fx/master/docs/boards/uno_LQFP48.png)
