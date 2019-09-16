@@ -20,6 +20,7 @@ lgt8fx is a board support package for the Arduino IDE which adds the ability to 
 *  [#RalphBacon](https://github.com/RalphBacon) introducing most of us to the board
 *  [#dcfusor](https://github.com/dcfusor) for help with fast io backporting
 *  [#HI-SEBA](https://github.com/HI-SEBA) for help with software serial
+*  [#dwillmore](https://github.com/dwillmore) for creating the wiki, serial adapter troubleshooting, more examples of boards and wemos-TTGO-XI board support
 
 # Disclamer
 And a [Disclamer](https://github.com/dbuezas/lgt8fx/wiki/Disclamer)
