@@ -9,7 +9,7 @@
 ![Nano style](https://raw.githubusercontent.com/dbuezas/lgt8fx/master/docs/boards/nano_LQFP32.png)
 ### Dev Board Style
 ![Dev Board style](https://raw.githubusercontent.com/dbuezas/lgt8fx/master/docs/boards/uno_LQFP32.jpeg)
-### Wemon Nano Style
+### Wemos Nano Style
 ![Wemos Nano style](https://raw.githubusercontent.com/dbuezas/lgt8fx/master/docs/boards/TTGO_XI_8F328P-U_nano_V3.0_LQFP32.png)
 ### Front
 ![Front](https://github.com/dbuezas/lgt8fx/blob/master/docs/boards/LGT8F328P_TTGO_front.jpg)
