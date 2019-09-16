@@ -8,6 +8,7 @@
 * Dual layer PCB with components on only one side
 * Dimensions: 1" by 2" (the micro-USB connector extends beyond one end of the board)
 * 32 pins in two 0.1" pitch rows spaced 22.5mm
+* Selectable 5/3.3V I/O voltage (by solder jumper on front of board)
 
 # Front
 ![Front](https://github.com/dbuezas/lgt8fx/blob/master/docs/boards/LGT8F328P_TTGO_front.jpg)
