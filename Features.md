@@ -1,6 +1,5 @@
 # Features
 
-- [ ] PWM & Timers update (less arduino compatible, see [this issue](https://github.com/LGTMCU/Larduino_HSP/issues/4))
 - [x] [Fast_IO update](./lgt8f/libraries/lgt328p/examples/lgt8fx8p_fastio/lgt8fx8p_fastio.ino)
 - [x] [Automatic prescaler setup](./lgt8f/cores/lgt8f/main.cpp#L126)
 - [x] [In Menu support of 1, 2, 4, 8, 16 and 32 Mhz](./lgt8f/boards.txt)
@@ -11,14 +10,15 @@
 - [ ] Computation Accelerator
 - [x] [SoftwareSerial @32Mhz](./lgt8f/libraries/SoftwareSerial/SoftwareSerial.cpp#L60) (stable up to 230400 baud)
 
-# Differences to original core (https://github.com/LGTMCU/Larduino_HSP)
+# Differences to original core 
+(https://github.com/LGTMCU/Larduino_HSP)
 
 - Support 32 Mhz and other clock speeds
 - Differential Amplifier API
 - Better Boards Menu
 - Installation via Board Manager Urls
 - SoftwareSerial @32Mhz
-- This is based on their "old" more compatible version [v3.6c](https://github.com/LGTMCU/Larduino_HSP/issues/4#issuecomment-506194745))
+- FastIO ported from [https://github.com/LGTMCU/Larduino_HSP](https://github.com/LGTMCU/Larduino_HSP)
 
 # Power consumption @ 5v
 
