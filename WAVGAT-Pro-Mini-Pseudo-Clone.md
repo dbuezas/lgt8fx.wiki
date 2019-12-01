@@ -1,5 +1,5 @@
 ![WAVGAT Pro Mini Pseudo Clone](https://raw.githubusercontent.com/dbuezas/lgt8fx/master/docs/boards/wavgat_pro_mini.png)
-#WAVGAT Pro Mini Features
+# WAVGAT Pro Mini Features
 * LGT8F328P processor in QFP-32 package
 * Onboard 3.3V regulator
 * Onboard 16MHz XTAL
