@@ -14,7 +14,7 @@
 
 
 ## LGT8F328P-SSOP20
-### Pro Mini Style
+### [Pro Mini Style](https://github.com/dbuezas/lgt8fx/wiki/Pro-Mini-Style---SSOP20)
 ![Pro Mini style](https://raw.githubusercontent.com/dbuezas/lgt8fx/master/docs/boards/ssop20.png)
 ### Front
 ![Front](https://github.com/dbuezas/lgt8fx/blob/master/docs/boards/LGT8F328P_SSOP20_front.jpg)
