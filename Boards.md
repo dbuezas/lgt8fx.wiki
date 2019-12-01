@@ -1,7 +1,7 @@
 # Example boards:
 
 ## LGT8F328P-LQFP32
-### Wavgat Pro Mini Pseudo-Clone
+### [Wavgat Pro Mini Pseudo-Clone](https://github.com/dbuezas/lgt8fx/wiki/WAVGAT-Pro-Mini-Pseudo-Clone)
 ![Wavgat Pro Mini pseudo-clone](https://raw.githubusercontent.com/dbuezas/lgt8fx/master/docs/boards/wavgat_pro_mini.png)
 ### Pro Mini Style
 ![Pro Mini style](https://raw.githubusercontent.com/dbuezas/lgt8fx/master/docs/boards/pro_mini_LQFP32.png)
