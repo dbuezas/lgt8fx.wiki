@@ -5,7 +5,7 @@
 ![Wavgat Pro Mini pseudo-clone](https://raw.githubusercontent.com/dbuezas/lgt8fx/master/docs/boards/wavgat_pro_mini.png)
 ### Pro Mini Style
 ![Pro Mini style](https://raw.githubusercontent.com/dbuezas/lgt8fx/master/docs/boards/pro_mini_LQFP32.png)
-### Nano Style
+### [Nano Style](https://github.com/dbuezas/lgt8fx/wiki/Nano-Style)
 ![Nano style](https://raw.githubusercontent.com/dbuezas/lgt8fx/master/docs/boards/nano_LQFP32.png)
 ### Dev Board Style
 ![Dev Board style](https://raw.githubusercontent.com/dbuezas/lgt8fx/master/docs/boards/uno_LQFP32.jpeg)
