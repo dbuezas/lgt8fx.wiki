@@ -9,4 +9,4 @@
 * 35 pins at 0.1" (0.254mm) pitch around three sides of the board
 * 20 GPIO
 # Front
-![Front](https://github.com/dbuezas/lgt8fx/blob/master/docs/boards/Nano_style.png)
+![Front](https://github.com/dbuezas/lgt8fx/master/docs/boards/Nano_style.png)
