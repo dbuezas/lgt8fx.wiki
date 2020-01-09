@@ -10,4 +10,4 @@
 * 35 connections around the perimeter of the board
 
 # Front
-![Front](https://github.com/dbuezas/lgt8fx/blob/master/docs/boards/WAVGAT_Pro_Mini_Clone.png)
+![Front](https://github.com/dbuezas/lgt8fx/blob/master/docs/boards/WAVGAT_Pro_Mini_Clone.jpg)
