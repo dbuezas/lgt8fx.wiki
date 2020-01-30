@@ -6,7 +6,7 @@
 * Reset button
 * Micro-USB device port
 * Dual layer PCB with components on only one side
-* 35 pins at 0.1" (0.254mm) pitch around three sides of the board
+* 35 pins at 0.1" (2.54mm) pitch around three sides of the board
 * 20 GPIO
 # Front
 ![Front](https://github.com/dbuezas/lgt8fx/blob/master/docs/boards/Nano_style.jpg)
