@@ -16,4 +16,4 @@
 ![Back](https://github.com/dbuezas/lgt8fx/blob/master/docs/boards/LGT8F328P_TTGO_back.jpg)
 
 # Issues
-* The builtin LED is on output 12 instead of the standard 13.  Use the BUILTIN_LED define.
+* The builtin LED is on output 12 instead of the standard 13. Use the LED_BUILTIN define.
