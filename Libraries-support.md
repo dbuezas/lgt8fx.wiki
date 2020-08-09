@@ -14,6 +14,6 @@ If you want to get a library listed, know the working state, or even already sub
 | Ethernet<br/>SPI with W5500/W5100 | ❔ 2.0.0 | | checking soon |
 | Ethernet2<br/>SPI with W5500 | ❔ 1.0.4 | | checking soon |
 | [FastLED](https://github.com/FastLED/FastLED) | ⭕ : 3.3.3 | ✅ https://github.com/jayzakk/FastLED/tree/lgt8f-support | [PR submitted](https://github.com/FastLED/FastLED/pull/1063) |
-| TFT<br/> SPI with ST7735 LCD<br/>using TFT.h| ✅ <br/>TFT 1.0.6<br/>GFX 1.5.18 | | TFT.h uses older Adafruit GFX code, with compatible SPIcode |
+| TFT<br/> SPI with ST7735 LCD | ✅ <br/>TFT 1.0.6<br/>GFX 1.5.18 | | TFT.h uses older Adafruit GFX code, with compatible SPIcode |
 
 
