@@ -32,7 +32,7 @@ Sending test: **ipferf -s** and a simple `for (int x=0;x<8192;x++) client.write(
 | LGT at 32MHz | 16M | 8.20 | 6.08 |
 
 For SPI Speed of 16M, a change in w5100.h is needed.
-Uncomment/Comment SPI_ETEHRNET_SETTINGS as outlined in the file.
+Uncomment/Comment SPI_ETHERNET_SETTINGS as outlined in the file.
 
 This COULD be a lot faster, but as the library does not know of and use the SPI buffer, we have many of waits between the transferred bytes especially at 16MHz SPI. I am not sure, if it can be optimized in our own SPI implementation.
 
