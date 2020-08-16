@@ -11,12 +11,33 @@ If you want to get a library listed, know the working state, or even already sub
 | --------------- | ---------------   | ---------------   | ---------------       | --------------- | --------------- |
 | [Adafruit GFX](https://github.com/adafruit/Adafruit-GFX-Library) | ST7735 LCD | SPI | ⭕ : 1.9.0 | ✅ https://github.com/jayzakk/Adafruit-GFX-Library/tree/lgt8-support | [PR submitted](https://github.com/adafruit/Adafruit-GFX-Library/pull/313) |
 | ADAFRUIT SSD1306 | OLED displays| I2C | ✅ 2.2.1 | | just works |
-| Ethernet | W5500/W5100 | SPI | ✅ 2.0.0 | | just works |
-| Ethernet2 | W5500 | SPI | ❔ 1.0.4 | | checking soon |
+| Ethernet | W5500/W5100 | SPI | ✅ 2.0.0 | | just works, see perf chapter |
 | [FastLED](https://github.com/FastLED/FastLED) | LED Stripes | Bit-Bang | ⭕ : 3.3.3 | ✅ https://github.com/jayzakk/FastLED/tree/lgt8f-support | [PR submitted](https://github.com/FastLED/FastLED/pull/1063) |
 | [Light_WS2812](https://github.com/cpldcpu/light_ws2812) | LED Stripes | Bit-Bang | ✅ > 2.4 | | [PR by jg1uaa](https://github.com/cpldcpu/light_ws2812/pull/81) |
 | TFT | ST7735 LCD | SPI | ✅ <br/>TFT 1.0.6<br/>GFX 1.5.18 | | TFT.h uses older Adafruit GFX code, with compatible SPIcode |
 
+# Notes: Ethernet.h
 
+I measured data throughput with a simple iperf client/server from/to a local linux box.
 
+Receive testing: `iperf -c 192.168.178.10 -w 16k -t 20 -i 2` and a simple `if (client.available()) client.read(buf, 1024);` loop
+
+Sending test: **ipferf -s** and a simple `for (int x=0;x<8192;x++) client.write(buf,1024);` loop
+
+| Object | SPI Speed | Read Mbit/sec | Write MBit/sec         |
+| --------------- | ---------------  | ---------------   | ---------------   |
+| Arduino Nano, Atmel 328p, 16MHz | 8M | 4.14 | 2.90 |
+| LGT at 16MHz | 8M | 4.19 | 3.26 |
+| LGT at 32MHz | 8M | 5.77 | 4.36 |
+| LGT at 32MHz | 16M | 8.20 | 6.08 |
+
+For SPI Speed of 16M, a change in w5100.h is needed.
+Uncomment/Comment SPI_ETEHRNET_SETTINGS as outlined in the file.
+
+This COULD be a lot faster, but as the library does not know of and use the SPI buffer, we have many of waits between the transferred bytes especially at 16MHz SPI. I am not sure, if it can be optimized in our own SPI implementation.
+
+# Notes: Adafruit GFX SPI
+
+The PR consists of changing the SPI speed to max, so you can expect at least twice faster drawing at 32MHz.
+As in other libs, the SPI send buffer is not in use and may speed up another 5-10%.
 
