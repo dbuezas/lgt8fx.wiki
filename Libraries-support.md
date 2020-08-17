@@ -29,15 +29,14 @@ Sending test: **ipferf -s** and a simple `for (int x=0;x<8192;x++) client.write(
 | Arduino Nano, Atmel 328p, 16MHz | 8M | 4.14 | 2.90 |
 | LGT at 16MHz | 8M | 4.19 | 3.26 |
 | LGT at 32MHz | 8M | 5.77 | 4.36 |
-| LGT at 32MHz | 16M | 8.20 | 6.08 |
+| LGT at 32MHz | 16M | 8.20 | 6.08 (oldSPI)<br/>7.11 (tbufSPI *) |
 
 For SPI Speed of 16M, a change in w5100.h is needed. This only is possible with a w5500 controller, the older ones do not support higher speeds.
 Uncomment/Comment SPI_ETHERNET_SETTINGS as outlined in the file.
 
-This COULD be a lot faster, but as the library does not know of and use the SPI buffer, we have many of waits between the transferred bytes especially at 16MHz SPI. I am not sure, if it can be optimized in our own SPI implementation.
+NB: * = tbufSPI is a PR I will submit to LGT8F core, adding a new function using the SPI buffer. Read does not change, but writes will perform 16% faster at 7.11MBit/sec - leaving more CPU cycles for your code.
 
 # Notes: Adafruit GFX SPI
 
-The PR consists of changing the SPI speed to max, so you can expect at least twice faster drawing at 32MHz.
-As in other libs, the SPI send buffer is not in use and may speed up another 5-10%.
+The PR consists of changing the SPI speed to max, so you can expect at about twice faster drawing at 32MHz.
 
