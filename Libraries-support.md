@@ -29,7 +29,7 @@ Sending test: **ipferf -s** and a simple `for (int x=0;x<8192;x++) client.write(
 | Arduino Nano, Atmel 328p, 16MHz | 8M | 4.14 | 2.90 |
 | LGT at 16MHz | 8M | 4.19 | 3.26 (oldSPI)<br/>3.84 (tbufSPI *) |
 | LGT at 32MHz | 8M | 5.77 (oldSPI)<br/>6.30 (tbufSPI) | 4.36 (oldSPI)<br/>7.39 (tbufSPI *) |
-| LGT at 32MHz | 16M | 8.20 (oldSPI)<br/>14.1 | 6.08 (oldSPI)<br/>10.7 (tbufSPI *) |
+| LGT at 32MHz | 16M | 8.20 (oldSPI)<br/>14.1 (tbufSPI *) | 6.08 (oldSPI)<br/>10.7 (tbufSPI *) |
 
 For SPI Speed of 16M, a change in w5100.h is needed. This only is possible with a w5500 controller, the older ones do not support higher speeds.
 Uncomment/Comment SPI_ETHERNET_SETTINGS as outlined in the file.
