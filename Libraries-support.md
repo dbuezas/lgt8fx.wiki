@@ -24,17 +24,17 @@ Receive testing: `iperf -c 192.168.178.10 -w 16k -t 20 -i 2` and a simple `if (c
 
 Sending test: **ipferf -s** and a simple `for (int x=0;x<8192;x++) client.write(buf,1024);` loop
 
-| Object | SPI Speed | Read Mbit/sec | Write MBit/sec         |
+| Object | SPI Speed | Receive Mbit/sec | Send MBit/sec         |
 | --------------- | ---------------  | ---------------   | ---------------   |
 | Arduino Nano, Atmel 328p, 16MHz | 8M | 4.14 | 2.90 |
 | LGT at 16MHz | 8M | 4.19 | 3.26 (oldSPI)<br/>3.84 (tbufSPI *) |
-| LGT at 32MHz | 8M | 5.77 | 4.36 (oldSPI)<br/>6.30 (tbufSPI *) |
-| LGT at 32MHz | 16M | 8.20 | 6.08 (oldSPI)<br/>7.11 (tbufSPI *) |
+| LGT at 32MHz | 8M | 5.77 (oldSPI)<br/>6.30 (tbufSPI) | 4.36 (oldSPI)<br/>7.39 (tbufSPI *) |
+| LGT at 32MHz | 16M | 8.20 (oldSPI)<br/>14.1 | 6.08 (oldSPI)<br/>10.7 (tbufSPI *) |
 
 For SPI Speed of 16M, a change in w5100.h is needed. This only is possible with a w5500 controller, the older ones do not support higher speeds.
 Uncomment/Comment SPI_ETHERNET_SETTINGS as outlined in the file.
 
-NB: * = tbufSPI is a [PR I submitted](https://github.com/dbuezas/lgt8fx/pull/45) to LGT8F core, adding a new function using the SPI buffer. Read does not change (as it calls something different), but writes will perform faster up to 7.11MBit/sec - leaving more CPU cycles for your code.
+NB: * = tbufSPI is a [PR I submitted](https://github.com/dbuezas/lgt8fx/pull/45) to LGT8F core, and [one to Ethernet.h](https://github.com/arduino-libraries/Ethernet/pull/145), adding a new function using the SPI buffer. 
 
 # Notes: Adafruit GFX SPI
 
