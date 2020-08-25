@@ -14,6 +14,7 @@ If you want to get a library listed, know the working state, or even already sub
 | Ethernet | W5500/W5100 | SPI | ✅ 2.0.0 | | just works, see note |
 | [FastLED](https://github.com/FastLED/FastLED) | LED Stripes | Bit-Bang | ⭕ : 3.3.3 | ✅ https://github.com/jayzakk/FastLED/tree/lgt8f-support | [PR submitted](https://github.com/FastLED/FastLED/pull/1063) |
 | [Light_WS2812](https://github.com/cpldcpu/light_ws2812) | LED Stripes | Bit-Bang | ✅ > 2.4 | | [PR by jg1uaa](https://github.com/cpldcpu/light_ws2812/pull/81) |
+| [RF24](https://github.com/nRF24/RF24) | nRF24L01<br/>2.4G comm | SPI | ✅ : 1.3.9 | | just works |
 | TFT | ST7735 LCD | SPI | ✅ <br/>TFT 1.0.6<br/>GFX 1.5.18 | | TFT.h uses older Adafruit GFX code, with compatible SPIcode |
 
 # Notes: Ethernet.h
