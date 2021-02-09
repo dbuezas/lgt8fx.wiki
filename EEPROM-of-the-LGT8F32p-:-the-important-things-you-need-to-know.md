@@ -42,9 +42,9 @@ In other words : there will be holes into the memory space of the emulated EEPRO
 
 Neither the algorithm of the controller, nor the original LGT EEPROM library did provide any solution to skip these holes automatically.
 
+But the new EEPROM library ( being tested here : https://github.com/dbuezas/lgt8fx/pull/64 ) will automatically take care of these holes for you.
 
-
-| number_of_1KB_pages | theoretical size of the EEPROM | actual available bytes | occupied space into main Flash memory | beginning address into Flash memory |
+| number of 1KB pages of the EEPROM | theoretical size of the EEPROM | actual available bytes | occupied space into main Flash memory | beginning address into Flash memory |
 |:-:|:-:|:-:|:-:|:-:|
 | 0 | 0 | 0 | 0 | n/a |
 | 1 | 1024 | 1020 | 2048 | 0x7800 |
@@ -53,3 +53,16 @@ Neither the algorithm of the controller, nor the original LGT EEPROM library did
 | 8 | 8192 | 8160 | 16384 | 0x4000 |
 | default | 1024 | 1020 | 2048 | 0x7800 |
 
+## 5) Increasing the size of the EEPROM will orverwrite the bootloader
+
+The [default bootloader](https://github.com/dbuezas/lgt8fx/tree/master/lgt8f/bootloaders/lgt8fx8p) is stored from `0x7400` to `0x77ff`. 
+
+So, increasing the size of the EEPROM above 1KB will overwrite this bootloader.
+
+The only way to restore the bootloader is using [an ISP](https://github.com/SuperUserNameMan/LGTISP).
+
+But if you have an ISP, you don't need the bootloader anymore.
+
+## 6) Increasing the size of the EEPROM might orverwrite a part of your program
+
+Larger emulated EEPROM will leave less space available into the Flash for your program. If you don't calculate correctly, they might overlap.
