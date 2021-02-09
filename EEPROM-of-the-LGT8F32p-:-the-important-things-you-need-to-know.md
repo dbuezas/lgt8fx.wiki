@@ -4,7 +4,7 @@
 
 ## 0) two EEPROM API are available 
 
-The original EEPROM library provided by LGT is not compatible with the standard Arduino EEPROM library, and it is limited to 512 bytes of EEPROM which will "overrun to zero" (if you write above 511, it will actually overwrite from 0 to 511).
+The original EEPROM library provided by LGT is not compatible with the standard Arduino EEPROM library, and it is limited to 512 bytes of EEPROM which will "overrun to zero" (if you write from 512 to 1023, it will actually overwrite from 0 to 511).
 
 A new EEPROM library that is compatible with both the original LGT EEPROM library and the standard Arduino EEPROM Library is being tested here : https://github.com/dbuezas/lgt8fx/pull/64
 
