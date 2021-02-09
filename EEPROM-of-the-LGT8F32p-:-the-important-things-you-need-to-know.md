@@ -66,3 +66,5 @@ But if you have an ISP, you don't need the bootloader anymore.
 ## 6) Increasing the size of the EEPROM might orverwrite a part of your program
 
 Larger emulated EEPROM will leave less space available into the Flash for your program. If you don't calculate correctly, they might overlap.
+
+## ( TO BE CONTINUED )
