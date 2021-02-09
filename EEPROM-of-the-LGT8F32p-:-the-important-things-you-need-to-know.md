@@ -17,7 +17,7 @@ On the LGT8F32p, there is no real EEPROM memory embedded.
 
 Instead, it contains an hardware module whose purpose is to emulate EEPROM using the top of the main Flash memory.
 
-This mean that the emulated EEPROM will share space with the program memory.
+This mean that the emulated EEPROM will share space with the program memory and the bootloader.
 
 ## 2) you can change the size of the emulated EEPROM
 
