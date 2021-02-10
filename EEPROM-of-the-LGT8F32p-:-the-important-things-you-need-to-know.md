@@ -1,6 +1,6 @@
 # EEPROM of the LGT8F32p : the important things you need to know 
 
-(2021-02-09 : this doc is work in progress)
+(2021-02-10 : this doc is work in progress)
 
 ## 0) two EEPROM library are available 
 
@@ -17,7 +17,7 @@ On the LGT8F32p, there is no real EEPROM memory embedded.
 
 Instead, it contains an hardware module whose purpose is to emulate EEPROM using the top of the main Flash memory.
 
-This mean that the emulated EEPROM will share space with the program memory and the bootloader.
+This mean that the emulated EEPROM will share space with the program memory and the boot-loader.
 
 ## 2) you can change the size of the emulated EEPROM
 
@@ -27,22 +27,28 @@ However, changing its size at run-time might have some consequences that detaile
 
 ## 3) each 1KB of emulated EEPROM occupies 2KB of main Flash memory
 
-Because the Flash memory has an endurance of only 10 000 write/erase cycle, and to prevent risks of data-loss on power failure, the algorithm used by the controller uses a technique of page-flipping. 
+When a EEPROM/FLash memory cell is blank (filled with 0xFF), it is possible to write data directly into it. ( Only bits set to 0 can be written ).
 
-As a consequence, each 1KB of emulated EEPROM uses 2KB of Flash memory.
+So, when you want to update a non-blank cell of the emulated EEPROM, this cell has to be erased first. But, because the EEPROM is emulated using Flash memory, it is not possible to erase one single cell alone : The Flash memory is organized in page of 1KB, and only a full 1KB page can be erased.
+
+To prevent data-loss, the controller of the emulated EEPROM uses an algorithm based on "page-flipping" : as a consequence, each 1KB of emulated EEPROM  will use 2 pages of Flash memory.
+
+One page is "current", and the other is "old".
+
+Then, each time a memory cell needs to be updated, the controller erases the old page, copies the updated data from the current page to the old page, and flips them : the old page becomes the current page, and current page become the old page.
 
 ## 4) for each 1KB of emulated EEPROM, only 1020 are available
 
-Because of the "page-flipping" algorithm, the emulated EEPROM controller has to keep track of which page is the new, and which page is the old. For this purpose, it uses the last bytes of each 1KB page to write a flag.
+Because of the "page-flipping" algorithm, the emulated EEPROM controller has to keep track of which page is the current, and which page is the old. For this purpose, it uses the last cell of each 1KB page to write a flag. At the hardware level, each cell of the Flash memory is 32bits wide (4 bytes). 
 
 When the emulated EEPROM is set to 1KB (default), the only consequence is that only 1020 bytes will be available (instead of 1024). 
 
-However, when the emulated EEPROM is set to 2KB, 4KB or 8KB, the consequence is that EVERY last bytes of EACH 1KB pages that will be unavailable !
+However, when the emulated EEPROM is set to 2KB, 4KB or 8KB, the consequence is that EVERY last cell of EACH 1KB pages will be unavailable !
 In other words : there will be holes into the memory space of the emulated EEPROM ; the emulated EEPROM memory space will not be continuous.
 
 Neither the algorithm of the controller, nor the original LGT EEPROM library did provide any solution to skip these holes automatically.
 
-But the new EEPROM library ( being tested here : https://github.com/dbuezas/lgt8fx/pull/64 ) will automatically take care of these holes for you.
+But the new EEPROM library ( being tested here : https://github.com/dbuezas/lgt8fx/pull/64 ) will automatically take care of these holes for you, unless you disable this feature.
 
 | number of 1KB pages of the EEPROM | theoretical size of the EEPROM | actual available bytes | occupied space into main Flash memory | beginning address into Flash memory |
 |:-:|:-:|:-:|:-:|:-:|
@@ -53,17 +59,17 @@ But the new EEPROM library ( being tested here : https://github.com/dbuezas/lgt8
 | 8 | 8192 | 8160 | 16384 | 0x4000 |
 | default | 1024 | 1020 | 2048 | 0x7800 |
 
-## 5) Increasing the size of the EEPROM will orverwrite the bootloader
+## 5) Increasing the size of the EEPROM will overwrite the boot-loader
 
 The [default bootloader](https://github.com/dbuezas/lgt8fx/tree/master/lgt8f/bootloaders/lgt8fx8p) is stored from `0x7400` to `0x77ff`. 
 
-So, increasing the size of the EEPROM above 1KB will overwrite this bootloader.
+So, increasing the size of the EEPROM above 1KB will overwrite this boot-loader.
 
-The only way to restore the bootloader is using [an ISP](https://github.com/SuperUserNameMan/LGTISP).
+The only way to restore the boot-loader is using [an ISP](https://github.com/SuperUserNameMan/LGTISP).
 
-But if you have an ISP, you don't need the bootloader anymore.
+But if you have an ISP, you don't need the boot-loader anymore.
 
-## 6) Increasing the size of the EEPROM might orverwrite a part of your program
+## 6) Increasing the size of the EEPROM might overwrite a part of your program
 
 Larger emulated EEPROM will leave less space available into the Flash for your program. If you don't calculate correctly, they might overlap.
 
