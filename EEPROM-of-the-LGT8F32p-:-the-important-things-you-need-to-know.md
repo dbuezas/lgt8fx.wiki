@@ -101,7 +101,7 @@ This C/C++ API contains functions and macro used internally by the EEPROM classe
 
 It contains the original LGT C/C++ API, plus some improvements.
 
-By default, this new API will automatically skip the holes at the end of each 1KB page. 
+By default, this new improved version of the LGT C/C++ API will automatically skip the holes at the end of each 1KB page. 
 But you can disable this behaviour by setting the last parameter (namely `real_address_mode`) of each function to `true`.
 
 ```` C++
