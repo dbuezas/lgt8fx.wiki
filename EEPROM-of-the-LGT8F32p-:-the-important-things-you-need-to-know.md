@@ -73,4 +73,88 @@ But if you have an ISP, you don't need the boot-loader anymore.
 
 Larger emulated EEPROM will leave less space available into the Flash for your program. If you don't calculate correctly, they might overlap.
 
+## 7) The new EEPROM library 
+
+As mentioned, the new EEPROM library is being tested here : https://github.com/dbuezas/lgt8fx/pull/64
+
+It is written specifically for the LGT8F328p MCU, and has not been tested on other variants of LGT MCU.
+If you encounter issues with other LGT MCU, please, let us know so we can improve compatibility.
+
+This new library offers 3 API :
+- the slightly improved LGT C/C++ API
+- the slightly improved LGT EEPROM object API
+- the standard Arduino EEPROM object API
+
+The LGT C/C++ API will always be available when ``#include <EEPROM.h>``.
+
+But you will have to choose between the LGT EEPROM API or the Arduino EEPROM API (default).
+
+If you want the LGT EEPROM API, you will have to :
+```` C++
+#define USE_LGT_EEPROM_API
+#include <EEPROM.h>
+````
+
+### 7.1) the C/C++ API
+
+This C/C++ API contains functions and macro used internally by the EEPROM classes.
+
+It contains the original LGT C/C++ API, plus some improvements.
+
+By default, this new API will automatically skip the holes at the end of each 1KB page. 
+But you can disable this behaviour by setting the last parameter (namely `real_address_mode`) of each function to `true`.
+
+```` C++
+// MACRO : returns the size of a 1K page (ie : 1020 ) :
+uint16_t lgt_eeprom_free_space_per_1KB_page();
+
+// Change the size of the EEPROM at runtime :
+// - valid values are : 0, 1, 2, 4 and 8.
+void lgt_eeprom_init( uint8_t number_of_1KB_pages = 1 ); 
+
+// Return the current size of the EEPROM in bytes :
+// - if theoretical is false (default), returns the number of bytes actually 
+//  available for write (does not count the holes at the end of each 1KB page)
+// - if theoretical is true, returns the theoretical size of the EEPROM 
+// ( include the holes at the end of each 1KB page ).
+int lgt_eeprom_size( bool theoretical = false );
+
+// Converts a continuous space address to automatically skip the holes :
+uint16_t lgt_eeprom_continuous_address_to_real_address( uint16_t address );
+
+// Read and write a byte :
+// - if the last parameter is false (default), the address will be automatically 
+//  converted to skip the holes at the end of each 1KB page
+uint8_t lgt_eeprom_read_byte( uint16_t address, bool real_address_mode = false );
+void lgt_eeprom_write_byte( uint16_t address, uint8_t value, bool real_address_mode = false );
+
+// Read and write a buffer :
+// - if the last parameter is false (default), the address will be automatically 
+//  converted to skip the holes at the end of each 1KB page
+void lgt_eeprom_read_block( uint8_t *pbuf, uint16_t address, uint8_t len, bool real_address_mode = false );
+void lgt_eeprom_write_block( uint8_t *pbuf, uint16_t address, uint8_t len, bool real_address_mode = false );
+
+// Read and write native 32bits data :
+// - at the hardware level, the Flash/EEPROM is organized in 32bits cells (which contains 4 bytes).
+//   It is, thus, more optimized to read/write from/to the EEPROM as 32bits aligned data.
+// - /!\ These 2 specific functions do not skip the holes at the end of each 1KB page !
+uint32_t lgt_eeprom_read32( uint16_t address );
+void lgt_eeprom_write32( uint16_t address, uint32_t value );
+
+// Read and write native 32bits buffer :
+// - at the hardware level, the Flash/EEPROM is organized in 32bits cells (which contains 4 bytes).
+//   It is, thus, more optimized to read/write from/to the EEPROM as 32bits aligned data.
+// - "SWM" stands for "Serial Write Mode". It prevents flipping pages between each write, which is 
+//   the most optimized way to write a buffer into the emulated EEPROM.
+// - /!\ These specific functions do not skip the holes at the end of each 1KB page !
+void lgt_eeprom_writeSWM( uint16_t address, uint32_t *pData, uint8_t length );
+void lgt_eeprom_readSWM( uint16_t address, uint32_t *pData, uint8_t length );
+
+// MACRO : enable and disable the "SWM" mode :
+// - they are used internally by lgt_eeprom_writeSWM().
+lgt_eeprom_SWM_ON();
+lgt_eeprom_SWM_OFF();
+
+````
+
 ## ( TO BE CONTINUED )
