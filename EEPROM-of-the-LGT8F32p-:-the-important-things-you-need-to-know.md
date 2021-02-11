@@ -119,7 +119,9 @@ void lgt_eeprom_init( uint8_t number_of_1KB_pages = 1 );
 // ( include the holes at the end of each 1KB page ).
 int lgt_eeprom_size( bool theoretical = false );
 
-// Converts a continuous space address to automatically skip the holes :
+// Converts a continuous space address to a real hardware address :
+// - this helper function is used internally to automatically skip the holes 
+//   at the end of each 1KB page.
 uint16_t lgt_eeprom_continuous_address_to_real_address( uint16_t address );
 
 // Read and write a byte :
