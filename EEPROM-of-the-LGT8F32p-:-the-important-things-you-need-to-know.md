@@ -81,9 +81,9 @@ It is written specifically for the LGT8F328p MCU, and has not been tested on oth
 If you encounter issues with other LGT MCU, please, let us know so we can improve compatibility.
 
 This new library offers 3 API :
-- the slightly improved LGT C/C++ API
 - the slightly improved LGT EEPROM object API
 - the standard Arduino EEPROM object API
+- a lower level C/C++ API internally used by both EEPROM API implementations that you could use to optimize your code
 
 The LGT C/C++ API will always be available when ``#include <EEPROM.h>``.
 
