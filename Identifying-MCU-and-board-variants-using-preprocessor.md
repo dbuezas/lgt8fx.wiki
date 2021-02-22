@@ -2,7 +2,7 @@
 As of 2021-02-22, in release v1.0.6 :
 
 
-| boards.txt         | MCU variant   | lgt8f/variants/ | special #define          |
+| boards.txt         | MCU variant   | lgt8f/variants/ | special #define patterns |
 |:-------------------|:--------------|:----------------|:-------------------------|
 | *                  | lgt8f*        |                 |``__LGT8F__ ``            |
 | *                  | lgt8f*-ssop20 |                 |``__LGT8F_SSOP20__ ``     |
