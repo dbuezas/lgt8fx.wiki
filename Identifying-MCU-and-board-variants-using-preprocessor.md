@@ -14,7 +14,7 @@ As of 2021-02-22, in release v1.0.6 :
 |                                                  |             |                        |                                             |
 | 328D (rare)                                      | lgt8f328d   | lgt8fx8e               |``__LGT8FX8E__ `` && ``! __LGT8F_SSOP20__``|
 |                                                  |             |                        |                                             | 
-| 328P-LQFP32 wemos-TTGO-XI                        | lgt8f328p   | lgt8fx8p-wemos-TTGO-XI | ``__LGT8FX8P__`` && ``LED_BUILTIN!=12`` && `` ! __LGT8F_SSOP20__ `` && ``! __LGT8FX8P__``|
-| 328P-LQFP32 (e.g. MiniEVB nano-style and WAVGAT) | lgt8f328p   | lgt8fx8p               | ``__LGT8FX8P__`` && ``LED_BUILTIN==12``|
+| 328P-LQFP32 wemos-TTGO-XI                        | lgt8f328p   | lgt8fx8p-wemos-TTGO-XI | ``__LGT8FX8P__`` && ``LED_BUILTIN==12``|
+| 328P-LQFP32 (e.g. MiniEVB nano-style and WAVGAT) | lgt8f328p   | lgt8fx8p               | ``__LGT8FX8P__`` && ``LED_BUILTIN!=12`` && `` ! __LGT8F_SSOP20__ `` && ``! __LGT8FX8P__``|
 | 328P-LQFP48 MiniEVB                              | lgt8f328p   | lgt8fx8p48             | ``__LGT8FX8P48__``                          |
 | 328P-SSOP20 (e.g. green pseudo pro mini)         | lgt8f328p   | lgt8fx8ps20            | ``__LGT8FX8P__`` && ``__LGT8F_SSOP20__``    |
