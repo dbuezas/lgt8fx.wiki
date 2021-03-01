@@ -95,7 +95,7 @@ If you want the LGT EEPROM API, you will have to :
 #include <EEPROM.h>
 ````
 
-### 7.1) the C/C++ API
+### 7.1) the new C/C++ API
 
 This C/C++ API contains functions and macro used internally by the EEPROM classes.
 
@@ -158,5 +158,17 @@ lgt_eeprom_SWM_ON();
 lgt_eeprom_SWM_OFF();
 
 ````
+
+## 7.2) The new LGT EEPROM API
+
+TODO
+
+## 7.3) The new Arduino EEPROM API
+
+TODO
+
+## 8) LGT8Fx8-A and LGT8Fx8-D support
+
+TODO
 
 ## ( TO BE CONTINUED )
