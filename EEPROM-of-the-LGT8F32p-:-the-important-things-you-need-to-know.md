@@ -14,19 +14,19 @@ It is specifically developped for the 328p variants, but basic support and backw
 Because of the specificities of the LGT8Fx MCU, there will be some caveats and drawbacks that you should be made aware of.
 
 ## Summary :
-1. the EEPROM memory is emulated
-2. you can change the size of the emulated EEPROM
-3. each 1KB of emulated EEPROM occupies 2KB of main Flash memory
-4. for each 1KB of emulated EEPROM, only 1020 are available
-5. Increasing the size of the EEPROM will overwrite the boot-loader
-6. Increasing the size of the EEPROM might overwrite a part of your program
-7. The new EEPROM library <br>
-    7.1 the new C/C++ API <br>
-    7.2 the new LGT EEPROM API <br>
-    7.3 the new Arduino EEPROM API <br>
-8. LGT8Fx8-A and LGT8Fx8-D support
+1. [the EEPROM memory is emulated](#h-1)
+2. [you can change the size of the emulated EEPROM](#h-2)
+3. [each 1KB of emulated EEPROM occupies 2KB of main Flash memory](#h-3)
+4. [for each 1KB of emulated EEPROM, only 1020 are available](#h-4)
+5. [Increasing the size of the EEPROM will overwrite the boot-loader](#h-5)
+6. [Increasing the size of the EEPROM might overwrite a part of your program](#h-6)
+7. [The new EEPROM library](#h-7) <br>
+    7.1 [the new C/C++ API](#h-7-1) <br>
+    7.2 [the new LGT EEPROM API](#h-7-2) <br>
+    7.3 [the new Arduino EEPROM API](#h-7-3) <br>
+8. [LGT8Fx8-A and LGT8Fx8-D support](#h-8)
 
-## 1) The EEPROM memory is emulated
+## 1) The EEPROM memory is emulated <a id="h-" />
 
 There is no real EEPROM memory embedded.
 
@@ -34,13 +34,14 @@ Instead, it contains an hardware module whose purpose is to emulate EEPROM using
 
 This mean that the emulated EEPROM will share space with the program memory and the boot-loader.
 
-## 2) You can change the size of the emulated EEPROM
+
+## 2) You can change the size of the emulated EEPROM <a id="h-2" />
 
 By default, the size of this emulated EEPROM is set to 1KB, and it can be changed at run-time to 0KB, 1KB,2KB, 4K or 8KB.
 
 However, changing its size at run-time might have some consequences that detailed below.
 
-## 3) Each 1KB of emulated EEPROM occupies 2KB of main Flash memory
+## 3) Each 1KB of emulated EEPROM occupies 2KB of main Flash memory <a id="h-3" />
 
 When a EEPROM/FLash memory cell is blank (filled with 0xFF), it is possible to write data directly into it. ( Only bits set to 0 can be written ).
 
@@ -52,7 +53,7 @@ One page is "current", and the other is "old".
 
 Then, each time a memory cell needs to be updated, the controller erases the old page, copies the updated data from the current page to the old page, and flips them : the old page becomes the current page, and current page become the old page.
 
-## 4) For each 1KB of emulated EEPROM, only 1020 are available
+## 4) For each 1KB of emulated EEPROM, only 1020 are available <a id="h-4" />
 
 Because of the "page-flipping" algorithm, the emulated EEPROM controller has to keep track of which page is the current, and which page is the old. For this purpose, it uses the last cell of each 1KB page to write a flag. At the hardware level, on the 328p, each cell of the Flash memory is 32bits wide (4 bytes). 
 
@@ -74,7 +75,7 @@ But the new EEPROM library ( being tested here : https://github.com/dbuezas/lgt8
 | 8 | 8192 | 8160 | 16384 | 0x4000 |
 | default | 1024 | 1020 | 2048 | 0x7800 |
 
-## 5) Increasing the size of the EEPROM will overwrite the boot-loader
+## 5) Increasing the size of the EEPROM will overwrite the boot-loader <a id="h-5" />
 
 The [default bootloader](https://github.com/dbuezas/lgt8fx/tree/master/lgt8f/bootloaders/lgt8fx8p) is stored from `0x7400` to `0x77ff`. 
 
@@ -84,11 +85,11 @@ The only way to restore the boot-loader is using [an ISP](https://github.com/Sup
 
 But if you have an ISP, you don't need the boot-loader anymore.
 
-## 6) Increasing the size of the EEPROM might overwrite a part of your program
+## 6) Increasing the size of the EEPROM might overwrite a part of your program <a id="h-6" />
 
 Larger emulated EEPROM will leave less space available into the Flash for your program. If you don't calculate correctly, they might overlap.
 
-## 7) The new EEPROM library 
+## 7) The new EEPROM library <a id="h-7" />
 
 As mentioned, the new EEPROM library is being tested here : https://github.com/dbuezas/lgt8fx/pull/64
 
@@ -111,7 +112,7 @@ If you want the LGT EEPROM API, you will have to :
 #include <EEPROM.h>
 ````
 
-### 7.1) the new C/C++ API
+### 7.1) the new C/C++ API <a id="h-7-1" />
 
 This C/C++ API contains functions and macro used internally by the EEPROM classes.
 
@@ -177,15 +178,15 @@ lgt_eeprom_SWM_OFF();
 
 ````
 
-## 7.2) The new LGT EEPROM API
+## 7.2) The new LGT EEPROM API <a id="h-7-2" />
 
 TODO
 
-## 7.3) The new Arduino EEPROM API
+## 7.3) The new Arduino EEPROM API <a id="h-7-3" />
 
 TODO
 
-## 8) LGT8Fx8-A and LGT8Fx8-D support
+## 8) LGT8Fx8-A and LGT8Fx8-D support <a id="h-8" />
 
 TODO
 
