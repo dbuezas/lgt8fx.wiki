@@ -1,8 +1,9 @@
 # EEPROM of the LGT8F32p : the important things you need to know 
 
-(2021-02-10 : this doc is work in progress)
+(2021-03-01 : this doc is work in progress)
 
-## 0) two EEPROM library are available 
+
+## Intro : two EEPROM libraries are available 
 
 The original EEPROM library provided by LGT is not compatible with the standard Arduino EEPROM library, and it is limited to 512 bytes of EEPROM which will "overrun to zero" (if you write from 512 to 1023, it will actually overwrite from 0 to 511).
 
@@ -10,22 +11,34 @@ The new EEPROM library is compatible with both the original LGT EEPROM library a
 
 Because of the specificity of the LGT8F32p, there will be some caveats and drawbacks that you should be made aware of.
 
+## Summary :
+1. the EEPROM memory is emulated
+2. you can change the size of the emulated EEPROM
+3. each 1KB of emulated EEPROM occupies 2KB of main Flash memory
+4. for each 1KB of emulated EEPROM, only 1020 are available
+5. Increasing the size of the EEPROM will overwrite the boot-loader
+6. Increasing the size of the EEPROM might overwrite a part of your program
+7. The new EEPROM library <br>
+    7.1 the new C/C++ API <br>
+    7.2 the new LGT EEPROM API <br>
+    7.3 the new Arduino EEPROM API <br>
+8. LGT8Fx8-A and LGT8Fx8-D support
 
-## 1) the EEPROM memory is emulated
+## 1) The EEPROM memory is emulated
 
-On the LGT8F32p, there is no real EEPROM memory embedded.
+There is no real EEPROM memory embedded.
 
 Instead, it contains an hardware module whose purpose is to emulate EEPROM using the top of the main Flash memory.
 
 This mean that the emulated EEPROM will share space with the program memory and the boot-loader.
 
-## 2) you can change the size of the emulated EEPROM
+## 2) You can change the size of the emulated EEPROM
 
 By default, the size of this emulated EEPROM is set to 1KB, and it can be changed at run-time to 0KB, 1KB,2KB, 4K or 8KB.
 
 However, changing its size at run-time might have some consequences that detailed below.
 
-## 3) each 1KB of emulated EEPROM occupies 2KB of main Flash memory
+## 3) Each 1KB of emulated EEPROM occupies 2KB of main Flash memory
 
 When a EEPROM/FLash memory cell is blank (filled with 0xFF), it is possible to write data directly into it. ( Only bits set to 0 can be written ).
 
@@ -37,9 +50,9 @@ One page is "current", and the other is "old".
 
 Then, each time a memory cell needs to be updated, the controller erases the old page, copies the updated data from the current page to the old page, and flips them : the old page becomes the current page, and current page become the old page.
 
-## 4) for each 1KB of emulated EEPROM, only 1020 are available
+## 4) For each 1KB of emulated EEPROM, only 1020 are available
 
-Because of the "page-flipping" algorithm, the emulated EEPROM controller has to keep track of which page is the current, and which page is the old. For this purpose, it uses the last cell of each 1KB page to write a flag. At the hardware level, each cell of the Flash memory is 32bits wide (4 bytes). 
+Because of the "page-flipping" algorithm, the emulated EEPROM controller has to keep track of which page is the current, and which page is the old. For this purpose, it uses the last cell of each 1KB page to write a flag. At the hardware level, on the 328p, each cell of the Flash memory is 32bits wide (4 bytes). 
 
 When the emulated EEPROM is set to 1KB (default), the only consequence is that only 1020 bytes will be available (instead of 1024). 
 
@@ -77,7 +90,8 @@ Larger emulated EEPROM will leave less space available into the Flash for your p
 
 As mentioned, the new EEPROM library is being tested here : https://github.com/dbuezas/lgt8fx/pull/64
 
-It is written specifically for the LGT8F328p MCU, and has not been tested on other variants of LGT MCU.
+It is written specifically for the LGT8F328p MCU. <br>
+Basic support has been added for LGT8F88a, 88d and 328d, and features specific to the 328p have been back-ported. However, it has not been tested on these variants so far.<br>
 If you encounter issues with other LGT MCU, please, let us know so we can improve compatibility.
 
 This new library offers 3 API :
@@ -105,11 +119,10 @@ By default, this new improved version of the LGT C/C++ API will automatically sk
 But you can disable this behaviour by setting the last parameter (namely `real_address_mode`) of each function to `true`.
 
 ```` C++
-// MACRO : returns the size of a 1K page (ie : 1020 ) :
-uint16_t lgt_eeprom_free_space_per_1KB_page();
 
 // Change the size of the EEPROM at runtime :
 // - valid values are : 0, 1, 2, 4 and 8.
+// - /!\ This function will have no effect on 88a and 88d.
 void lgt_eeprom_init( uint8_t number_of_1KB_pages = 1 ); 
 
 // Return the current size of the EEPROM in bytes :
@@ -137,9 +150,10 @@ void lgt_eeprom_read_block( uint8_t *pbuf, uint16_t address, uint8_t len, bool r
 void lgt_eeprom_write_block( uint8_t *pbuf, uint16_t address, uint8_t len, bool real_address_mode = false );
 
 // Read and write native 32bits data :
-// - at the hardware level, the Flash/EEPROM is organized in 32bits cells (which contains 4 bytes).
+// - on the 328p, at the hardware level, the Flash/EEPROM is organized in 32bits cells (which contains 4 bytes).
 //   It is, thus, more optimized to read/write from/to the EEPROM as 32bits aligned data.
 // - /!\ These 2 specific functions do not skip the holes at the end of each 1KB page !
+// - /!\ These 2 specific functions are emulated on 88a, 88d and 328d variants.
 uint32_t lgt_eeprom_read32( uint16_t address );
 void lgt_eeprom_write32( uint16_t address, uint32_t value );
 
@@ -148,12 +162,14 @@ void lgt_eeprom_write32( uint16_t address, uint32_t value );
 //   It is, thus, more optimized to read/write from/to the EEPROM as 32bits aligned data.
 // - "SWM" stands for "Serial Write Mode". It prevents flipping pages between each write, which is 
 //   the most optimized way to write a buffer into the emulated EEPROM.
-// - /!\ These specific functions do not skip the holes at the end of each 1KB page !
+// - /!\ These 2 specific functions do not skip the holes at the end of each 1KB page !
+// - /!\ These 2 specific functions are emulated on 88a, 88d and 328d variants.
 void lgt_eeprom_writeSWM( uint16_t address, uint32_t *pData, uint8_t length );
 void lgt_eeprom_readSWM( uint16_t address, uint32_t *pData, uint8_t length );
 
 // MACRO : enable and disable the "SWM" mode :
 // - they are used internally by lgt_eeprom_writeSWM().
+// - /!\ These 2 specific functions are emulated on 88a, 88d and 328d variants.
 lgt_eeprom_SWM_ON();
 lgt_eeprom_SWM_OFF();
 
