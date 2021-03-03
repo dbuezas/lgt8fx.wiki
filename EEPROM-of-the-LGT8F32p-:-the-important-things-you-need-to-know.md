@@ -276,6 +276,13 @@ On 328p and 328d, the macro ``E2END`` is defined to ``(lgt_eeprom_size()-1)``.
 
 ## 8) LGT8Fx8-A and LGT8Fx8-D support <a id="h-8" />
 
-TODO
+As mentioned previously, support for 88a, 88d and 328d have been added, but not tested.
 
-## ( TO BE CONTINUED )
+| LGT8Fx | support  | EEPROM theoretical size | EEPROM available space | Flash cells | 32bits r/w | SWM r/w  |
+|:------:|:--------:|:-----------------------:|:----------------------:|:-----------:|:----------:|:--------:|
+| 88A    | untested | 504                     | 504                    | 8 bits      | emulated   | emulated |
+| 48D    | no       | 1KB                     | ?                      | 16 bits     | -          | -        |
+| 88D    | untested | 2KB                     | ?                      | 16 bits     | emulated   | emulated |
+| 168D   | no       | 4KB                     | ?                      | 16 bits     | -          | -        |
+| 328D   | untested | 0/1K/2K/4K/8K           | 0/1020/2040/4080/8160  | 16 bits     | emulated   | emulated |
+
