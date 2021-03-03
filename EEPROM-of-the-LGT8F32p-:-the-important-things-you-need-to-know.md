@@ -1,7 +1,5 @@
 # EEPROM of the LGT8F32p : the important things you need to know 
 
-(2021-03-01 : this doc is work in progress)
-
 
 ## Intro : two EEPROM libraries are available 
 
