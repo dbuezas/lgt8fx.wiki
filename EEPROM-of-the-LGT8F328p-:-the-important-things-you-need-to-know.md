@@ -1,15 +1,16 @@
 # EEPROM of the LGT8F382p : the important things you need to know 
 
+(to be updated once the pull request will be merged)
 
 ## Intro : two EEPROM libraries are available 
 
 The original EEPROM library provided by LGT is not compatible with the standard Arduino EEPROM library, and it is limited to 512 bytes of EEPROM which will "overrun to zero" (if you write from 512 to 1023, it will actually overwrite from 0 to 511).
 
-The new EEPROM library keeps compatibility with the original LGT EEPROM library, adds an extended C/C++ API, and adds the standard Arduino EEPROM Library. It is being tested here : https://github.com/dbuezas/lgt8fx/pull/64
+The new EEPROM library keeps most compatibility with the original LGT EEPROM library, adds an extended C/C++ API, and adds the standard Arduino EEPROM object API. It is being tested here : https://github.com/dbuezas/lgt8fx/pull/64
 
 It is specifically developed for the 328p variants, but basic support and backward compatibility have been added for 88a, 88d and 328d (despite it has not yet been tested on these specific MCU).
 
-Because of the specificity of the LGT8Fx MCU, there will be some caveats and drawbacks that you should be made aware of.
+Because of the specificity of the LGT8Fx MCU, there will be some caveats and hints that you should be made aware of.
 
 ## Summary :
 1. [the EEPROM memory is emulated](#h-1)
@@ -19,9 +20,9 @@ Because of the specificity of the LGT8Fx MCU, there will be some caveats and dra
 5. [Increasing the size of the EEPROM will overwrite the boot-loader](#h-5)
 6. [Increasing the size of the EEPROM might overwrite a part of your program](#h-6)
 7. [The new EEPROM library](#h-7) <br>
-    7.1 [the new EEPROM C/C++ API](#h-7-1) <br>
-    7.2 [the new LGT EEPROM object API](#h-7-2) <br>
-    7.3 [the new Arduino EEPROM object API](#h-7-3) <br>
+    7.1 [the EEPROM C/C++ API](#h-7-1) <br>
+    7.2 [the LGT EEPROM object API](#h-7-2) <br>
+    7.3 [the Arduino EEPROM object API](#h-7-3) <br>
 8. [LGT8Fx8-A and LGT8Fx8-D support](#h-8)
 
 ## 1) The EEPROM memory is emulated <a id="h-" />
