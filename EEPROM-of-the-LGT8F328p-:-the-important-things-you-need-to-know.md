@@ -20,7 +20,7 @@ Because of the specificity of the LGT8Fx MCU, there will be some caveats and hin
 5. [Increasing the size of the EEPROM will overwrite the boot-loader](#h-5)
 6. [Increasing the size of the EEPROM might overwrite a part of your program](#h-6)
 7. [The new EEPROM library](#h-7) <br>
-    7.1 [the EEPROM C/C++ API](#h-7-1) <br>
+    7.1 [the LGT EEPROM C/C++ API](#h-7-1) <br>
     7.2 [the LGT EEPROM object API](#h-7-2) <br>
     7.3 [the Arduino EEPROM object API](#h-7-3) <br>
 8. [LGT8Fx8-A and LGT8Fx8-D support](#h-8)
