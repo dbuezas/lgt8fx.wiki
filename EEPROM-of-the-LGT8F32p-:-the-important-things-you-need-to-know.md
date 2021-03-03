@@ -64,9 +64,9 @@ In other words : there will be holes into the memory space of the emulated EEPRO
 
 Neither the algorithm of the controller, nor the original LGT EEPROM library did provide any solution to skip these holes automatically.
 
-But the new EEPROM library ( being tested here : https://github.com/dbuezas/lgt8fx/pull/64 ) will automatically take care of these holes for you, unless you disable this feature.
+But the new EEPROM library ( being tested here : https://github.com/dbuezas/lgt8fx/pull/64 ) will automatically skip these holes for you (like if the EEPROM space was continuous), unless you disable this feature.
 
-| number of 1KB pages of the EEPROM | theoretical size of the EEPROM | actual available bytes | occupied space into main Flash memory | beginning address into Flash memory |
+| number of 1KB pages of the EEPROM | theoretical size of the EEPROM | actual available bytes and emulated continuous space | occupied space into main Flash memory | beginning address into Flash memory |
 |:-:|:-:|:-:|:-:|:-:|
 | 0 | 0 | 0 | 0 | n/a |
 | 1 | 1024 | 1020 | 2048 | 0x7800 |
@@ -178,9 +178,71 @@ lgt_eeprom_SWM_OFF();
 
 ````
 
-## 7.2) The new LGT EEPROM API <a id="h-7-2" />
+## 7.2) The improved LGT EEPROM API <a id="h-7-2" />
 
-TODO
+The "improved" LGT EEPROM API is compatible with the original LGT EEPROM API.
+
+Because it can't be used at the same time than the Arduino EEPROM API, it is disabled by default.
+
+If you want to use it instead of the Arduino EEPROM API, you'll have to ``#define USE_LGT_EEPROM_API`` before all ``#include <EEPROM.h>``.
+
+The differences with the original LGT EEPROM API are :
+- it is not limited to 512 KB ;
+- by default, 8 bits read/write methods will automatically skip the reserved last 4 bytes of each 1KB pages, thus emulating a continuous space EEPROM (see [§4](#h-4) ) ;
+- read/write above E2END will not loop back to 0 (no overrun to 0) ;
+- 32bits and SWM read/write methods are now available to all LGT8Fx variants on which they will be emulated using simple and less optimized 8 bits read/write (on 88a, 88d and 328d).
+
+The differences with the Arduino EEPROM API are :
+- lower level and lighter API which mainly encapsulate the C/C++ API.
+- provides access to 32bits and SWM read/write methods optimized for the 328p.
+
+Documentation :
+
+```` C++
+// Returns the size (in bytes) of the emulated EEPROM :
+// - theoretical = true : returns the theoretical size of the EEPROM (ignoring holes at the end of each 1KB page)
+// - theoretical = false (default) : returns the number of bytes actually available for read/write (skipping holes at the end of each 1KB page)
+int EEPROM.size( theoretical = false );
+
+// Change the size of the EEPROM at run-time :
+// - number_of_1KB_pages : 0 = disable EEPROM ;
+// - number_of_1KB_pages : 1 (default) = emulated EEPROM size set to 1KB (use 2KB of Flash );
+// - number_of_1KB_pages : 2 = emulated EEPROM size set to 2KB (use 4KB of Flash );
+// - number_of_1KB_pages : 4 = emulated EEPROM size set to 4KB (use 8KB of Flash );
+// - number_of_1KB_pages : 8 = emulated EEPROM size set to 8KB (use 16KB of Flash );
+// /!\ above 1KB, the emulated EEPROM will overlap with the default BootLoader.
+// /!\ above 2KB, the emulated EEPROM might overlap with the program.
+// /!\ this method has no effect on 88a and 88d MCU variants.
+// Returns the new size of the emulated EEPROM.
+uint16_t EEPROM.change_size( number_of_1KB_pages );
+
+// Read and write 8 bits value from/to the emulated EEPROM :
+// - real_address_mode = true : holes at the end of each 1KB page will not be automatically skipped.
+// - real_address_mode = false (default) : holes at the end of each 1KB page will be automatically skipped.
+byte EEPROM.read( address, real_address_mode = false );
+void EEPROM.write( address, byte value, real_address_mode = false );
+
+// Read and write 8bits buffer :
+// - real_address_mode = true : holes at the end of each 1KB page will not be automatically skipped.
+// - real_address_mode = false (default) : holes at the end of each 1KB page will be automatically skipped.
+void EEPROM.read_block( byte *buffer, address, len, real_address_mode = false );
+void EEPROM.write_block( byte *buffer, address, len, real_address_mode = false );
+
+// Read and write 32 bits value :
+// - more optimized on 328p.
+// /!\ holes at the end of each 1KB page will not be automatically skipped.
+// /!\ emulated on 88a, 88d and 328d variants.
+uint32_t EEPROM.read( address );
+void EEPROM.write( address, uint32_t value );
+
+// Read and write 32 bits buffer :
+// - very optimized and fast on 328p.
+// /!\ holes at the end of each 1KB page will not be automatically skipped.
+// /!\ emulated on 88a, 88d and 328d variants.
+void EEPROM.readSWM( address, uint32_t *buffer, len );
+void EEPROM.writeSWM( address, uint32_t *buffer, len );
+
+````
 
 ## 7.3) The new Arduino EEPROM API <a id="h-7-3" />
 
