@@ -9,9 +9,9 @@ The original EEPROM library provided by LGT is not compatible with the standard 
 
 The new EEPROM library keeps compatibility with the original LGT EEPROM library, adds an extended C/C++ API, and adds the standard Arduino EEPROM Library. It is being tested here : https://github.com/dbuezas/lgt8fx/pull/64
 
-It is specifically developped for the 328p variants, but basic support and backward compatibility have been added for 88a, 88d and 328d (despite it has not yet been tested on these specific MCU).
+It is specifically developed for the 328p variants, but basic support and backward compatibility have been added for 88a, 88d and 328d (despite it has not yet been tested on these specific MCU).
 
-Because of the specificities of the LGT8Fx MCU, there will be some caveats and drawbacks that you should be made aware of.
+Because of the specificity of the LGT8Fx MCU, there will be some caveats and drawbacks that you should be made aware of.
 
 ## Summary :
 1. [the EEPROM memory is emulated](#h-1)
@@ -21,9 +21,9 @@ Because of the specificities of the LGT8Fx MCU, there will be some caveats and d
 5. [Increasing the size of the EEPROM will overwrite the boot-loader](#h-5)
 6. [Increasing the size of the EEPROM might overwrite a part of your program](#h-6)
 7. [The new EEPROM library](#h-7) <br>
-    7.1 [the new C/C++ API](#h-7-1) <br>
-    7.2 [the new LGT EEPROM API](#h-7-2) <br>
-    7.3 [the new Arduino EEPROM API](#h-7-3) <br>
+    7.1 [the new EEPROM C/C++ API](#h-7-1) <br>
+    7.2 [the new LGT EEPROM object API](#h-7-2) <br>
+    7.3 [the new Arduino EEPROM object API](#h-7-3) <br>
 8. [LGT8Fx8-A and LGT8Fx8-D support](#h-8)
 
 ## 1) The EEPROM memory is emulated <a id="h-" />
@@ -104,21 +104,21 @@ This new library offers 3 API :
 
 The LGT C/C++ API will always be available when ``#include <EEPROM.h>``.
 
-But you will have to choose between the LGT EEPROM API or the Arduino EEPROM API (default).
+But you will have to choose between the LGT EEPROM object API or the Arduino EEPROM object API (default).
 
-If you want the LGT EEPROM API, you will have to :
+If you want the LGT EEPROM object API, you will have to :
 ```` C++
 #define USE_LGT_EEPROM_API
 #include <EEPROM.h>
 ````
 
-### 7.1) the new C/C++ API <a id="h-7-1" />
+### 7.1) the new LGT EEPROM C/C++ API <a id="h-7-1" />
 
-This C/C++ API contains functions and macro used internally by the EEPROM classes.
+This EEPROM C/C++ API contains functions and macro used internally by the EEPROM classes of the LGT and Arduino EEPROM object API.
 
-It contains the original LGT C/C++ API, plus some improvements.
+It contains the original LGT EEPROM C/C++ API, plus some improvements.
 
-By default, this new improved version of the LGT C/C++ API will automatically skip the holes at the end of each 1KB page. 
+By default, this new improved version of the LGT EEPROM C/C++ API will automatically skip the holes at the end of each 1KB page. 
 But you can disable this behaviour by setting the last parameter (namely `real_address_mode`) of each function to `true`.
 
 ```` C++
@@ -178,22 +178,22 @@ lgt_eeprom_SWM_OFF();
 
 ````
 
-## 7.2) The improved LGT EEPROM API <a id="h-7-2" />
+## 7.2) The improved LGT EEPROM object API <a id="h-7-2" />
 
-The "improved" LGT EEPROM API is compatible with the original LGT EEPROM API.
+The "improved" LGT EEPROM object API is compatible with the original LGT EEPROM object API.
 
-Because it can't be used at the same time than the Arduino EEPROM API, it is disabled by default.
+Because it can't be used at the same time than the Arduino EEPROM object API, it is disabled by default.
 
-If you want to use it instead of the Arduino EEPROM API, you'll have to ``#define USE_LGT_EEPROM_API`` before all ``#include <EEPROM.h>``.
+If you want to use this LGT EEPROM object API instead of the Arduino EEPROM object API, you'll have to ``#define USE_LGT_EEPROM_API`` before all ``#include <EEPROM.h>``.
 
-The differences with the original LGT EEPROM API are :
+The differences with the original LGT EEPROM object API are :
 - it is not limited to 512 KB ;
 - by default, 8 bits read/write methods will automatically skip the reserved last 4 bytes of each 1KB pages, thus emulating a continuous space EEPROM (see [§4](#h-4) ) ;
 - read/write above E2END will not loop back to 0 (no overrun to 0) ;
 - 32bits and SWM read/write methods are now available to all LGT8Fx variants on which they will be emulated using simple and less optimized 8 bits read/write (on 88a, 88d and 328d).
 
-The differences with the Arduino EEPROM API are :
-- lower level and lighter API which mainly encapsulate the C/C++ API.
+The differences with the Arduino EEPROM object API are :
+- lower level and lighter API which mainly encapsulate the LGT EEPROM C/C++ API.
 - provides access to 32bits and SWM read/write methods optimized for the 328p.
 
 Documentation :
@@ -244,9 +244,35 @@ void EEPROM.writeSWM( address, uint32_t *buffer, len );
 
 ````
 
-## 7.3) The new Arduino EEPROM API <a id="h-7-3" />
+## 7.3) The Arduino EEPROM object API <a id="h-7-3" />
 
-TODO
+This Arduino EEPROM object API implementation is mainly a copy/paste of the standard Arduino EEPROM object API implementation from the ATmega328p, glued to the LGT C/C++ API.
+
+It is enabled by default at ``#include <EEPROM.h>``, and can be used at the same time than the LGT EEPROM C/C++ API.
+
+As it cannot be used at the same time than the LGT EEPROM object API ( see [§7.2](#h_7_2) ), optimized methods to 32 bits and SWM read/write will not be available.
+
+For the documentation you can refer yourself to the default Arduino EEPROM documentation.
+
+The only difference is :
+
+```` C++
+// Change the size of the EEPROM at run-time :
+// - number_of_1KB_pages : 0 = disable EEPROM ;
+// - number_of_1KB_pages : 1 (default) = emulated EEPROM size set to 1KB (use 2KB of Flash );
+// - number_of_1KB_pages : 2 = emulated EEPROM size set to 2KB (use 4KB of Flash );
+// - number_of_1KB_pages : 4 = emulated EEPROM size set to 4KB (use 8KB of Flash );
+// - number_of_1KB_pages : 8 = emulated EEPROM size set to 8KB (use 16KB of Flash );
+// /!\ above 1KB, the emulated EEPROM will overlap with the default BootLoader.
+// /!\ above 2KB, the emulated EEPROM might overlap with the program.
+// /!\ this method has no effect on 88a and 88d MCU variants.
+// Returns the new size of the emulated EEPROM.
+uint16_t EEPROM.change_size( number_of_1KB_pages );
+
+````
+
+On 328p and 328d, the macro ``E2END`` is defined to ``(lgt_eeprom_size()-1)``.
+
 
 ## 8) LGT8Fx8-A and LGT8Fx8-D support <a id="h-8" />
 
