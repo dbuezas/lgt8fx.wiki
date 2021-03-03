@@ -1,4 +1,4 @@
-# EEPROM of the LGT8F32p : the important things you need to know 
+# EEPROM of the LGT8F382p : the important things you need to know 
 
 
 ## Intro : two EEPROM libraries are available 
