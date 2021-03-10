@@ -1,6 +1,6 @@
 # EEPROM of the LGT8F382p : the important things you need to know 
 
-(to be updated once the pull request will be merged)
+(to be updated once the lgt8fx v1.0.7 will be released)
 
 ## Intro : two EEPROM libraries are available 
 
