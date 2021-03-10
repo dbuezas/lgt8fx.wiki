@@ -6,7 +6,7 @@
 
 The original EEPROM library provided by LGT is not compatible with the standard Arduino EEPROM library, and it is limited to 512 bytes of EEPROM which will "overrun to zero" (if you write from 512 to 1023, it will actually overwrite from 0 to 511).
 
-The new EEPROM library keeps most compatibility with the original LGT EEPROM library, adds an extended C/C++ API, and adds the standard Arduino EEPROM object API. It is being tested here : https://github.com/dbuezas/lgt8fx/pull/64
+The new EEPROM library keeps most compatibility with the original LGT EEPROM library, adds an extended C/C++ API, and adds the standard Arduino EEPROM object API. It is being tested here : https://github.com/dbuezas/lgt8fx/pull/64 (this PR has been merged already to the next release v1.0.7 that should be release soon)
 
 It is specifically developed for the 328p variants, but basic support and backward compatibility have been added for 88a, 88d and 328d (despite it has not yet been tested on these specific MCU).
 
