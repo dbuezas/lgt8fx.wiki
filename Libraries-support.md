@@ -11,6 +11,7 @@ If you want to get a library listed, know the working state, or even already sub
 | --------------- | ---------------   | ---------------   | ---------------       | --------------- | --------------- |
 | [Adafruit GFX](https://github.com/adafruit/Adafruit-GFX-Library) | ST7735 LCD | SPI | ⭕ : 1.9.0 | ✅ [jazyakk](https://github.com/jayzakk/Adafruit-GFX-Library/tree/lgt8-support) | [PR submitted](https://github.com/adafruit/Adafruit-GFX-Library/pull/313)<br/>see note |
 | ADAFRUIT SSD1306 | OLED displays| I2C | ✅ 2.2.1 | | just works |
+| [Thinary AHT10](https://github.com/Thinary/AHT10) | AHT10 Temperature and humidity sensor module | I²C | ✅ : 1.0.0 || specifically made for [this module](https://wiki.liutyi.info/display/ARDUINO/AHT10) |
 | Ethernet | W5500/W5100 | SPI | ✅ 2.0.0 | | just works, see note |
 | [FastLED](https://github.com/FastLED/FastLED) | LED Stripes | Bit-Bang | ⭕ : 3.3.3 | ✅ [jayzakk](https://github.com/jayzakk/FastLED/tree/lgt8f-support) | [PR submitted](https://github.com/FastLED/FastLED/pull/1063) |
 | [Light_WS2812](https://github.com/cpldcpu/light_ws2812) | LED Stripes | Bit-Bang | ✅ > 2.4 | | [PR by jg1uaa](https://github.com/cpldcpu/light_ws2812/pull/81) |
