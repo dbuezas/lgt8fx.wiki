@@ -14,7 +14,7 @@ If you want to get a library listed, know the working state, or even already sub
 | Ethernet | W5500/W5100 | SPI | ✅ 2.0.0 | | just works, see note |
 | [FastLED](https://github.com/FastLED/FastLED) | LED Stripes | Bit-Bang | ⭕ : 3.3.3 | ✅ [jayzakk](https://github.com/jayzakk/FastLED/tree/lgt8f-support) | [PR submitted](https://github.com/FastLED/FastLED/pull/1063) |
 | [Light_WS2812](https://github.com/cpldcpu/light_ws2812) | LED Stripes | Bit-Bang | ✅ > 2.4 | | [PR by jg1uaa](https://github.com/cpldcpu/light_ws2812/pull/81) |
-| [Nokia 5110 LCD library ](https://github.com/platisd/nokia-5110-lcd-library) | Nokia 5110 LCD | SPI | ✅ : 2.3.0 | |
+| [Nokia 5110 LCD library ](https://github.com/platisd/nokia-5110-lcd-library) | Nokia 5110 LCD | SPI | ✅ : 2.3.0 || up to 86 fps @ 32MHz in hardware SPI mode, and up to 32 fps @ 32MHz in software SPI mode |
 | [RF24](https://github.com/nRF24/RF24) | nRF24L01<br/>2.4G comm | SPI | ✅ : 1.3.9 | | just works |
 | TFT | ST7735 LCD | SPI | ✅ <br/>TFT 1.0.6<br/>GFX 1.5.18 | | TFT.h uses older Adafruit GFX code, with compatible SPIcode |
 
