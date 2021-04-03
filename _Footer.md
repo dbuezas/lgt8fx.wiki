@@ -1,0 +1,1 @@
+seems that linux driver of ch340 is a little better than windows
