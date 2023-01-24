@@ -1,5 +1,5 @@
 # Welcome to the lgt8fx wiki!
-lgt8fx is a board support package for the Arduino IDE which adds the ability to program Logic Green LGT8F328x and LGT8F88D.
+lgt8fx is a board support package for the Arduino IDE which adds the ability to program Logic Green LGT8F328P and LGT8F328D.
 
 * Instructions for [Installation](https://github.com/dbuezas/lgt8fx/wiki/Installation)
 * [Features](https://github.com/dbuezas/lgt8fx/wiki/Features) of the package
